@@ -1,0 +1,328 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		09E5AF30D784DB5988FDE611 /* LoginItemManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7260913F4D86DF6EC904485E /* LoginItemManager.swift */; };
+		0E97906559CCFF98FA07EA3E /* IMEController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73E799EA904764F1003E7A79 /* IMEController.swift */; };
+		2F623240A62C50D4529F40FE /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B5F1386E842B2EBC6D00D /* main.swift */; };
+		42C2735581FD75E86DCBB673 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E8F44ABB706E195ED08C802 /* AppDelegate.swift */; };
+		A220D24FABD9B73E7C50937C /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E0CB90F7DB339CBB3F2030 /* AppSettings.swift */; };
+		A6CBADF23C289B46EEC83764 /* MenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB06A78DC1C8CF0E439B7AF5 /* MenuBarController.swift */; };
+		A906D0E9BA5C2E483311B8DB /* FocusMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CCD6583935D43C95960149D /* FocusMonitor.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1E8F44ABB706E195ED08C802 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		2CCD6583935D43C95960149D /* FocusMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusMonitor.swift; sourceTree = "<group>"; };
+		7260913F4D86DF6EC904485E /* LoginItemManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItemManager.swift; sourceTree = "<group>"; };
+		73E799EA904764F1003E7A79 /* IMEController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IMEController.swift; sourceTree = "<group>"; };
+		96E0CB90F7DB339CBB3F2030 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		9968EF9FCB3FCD130EF481AE /* ImeAutoOffMenuBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ImeAutoOffMenuBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB06A78DC1C8CF0E439B7AF5 /* MenuBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarController.swift; sourceTree = "<group>"; };
+		BC5B5F1386E842B2EBC6D00D /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		24B407BCAAC86471DF2D3B83 /* ImeAutoOffMenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				1E8F44ABB706E195ED08C802 /* AppDelegate.swift */,
+				96E0CB90F7DB339CBB3F2030 /* AppSettings.swift */,
+				2CCD6583935D43C95960149D /* FocusMonitor.swift */,
+				73E799EA904764F1003E7A79 /* IMEController.swift */,
+				7260913F4D86DF6EC904485E /* LoginItemManager.swift */,
+				BC5B5F1386E842B2EBC6D00D /* main.swift */,
+				AB06A78DC1C8CF0E439B7AF5 /* MenuBarController.swift */,
+			);
+			path = ImeAutoOffMenuBar;
+			sourceTree = "<group>";
+		};
+		63D6933D15D92F87721AB437 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9968EF9FCB3FCD130EF481AE /* ImeAutoOffMenuBar.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E241B219377BD04863E179D8 = {
+			isa = PBXGroup;
+			children = (
+				24B407BCAAC86471DF2D3B83 /* ImeAutoOffMenuBar */,
+				63D6933D15D92F87721AB437 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D35F6D83665E1F78851D85C9 /* ImeAutoOffMenuBar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 12BEB4BB57BA8CEDAEA8A126 /* Build configuration list for PBXNativeTarget "ImeAutoOffMenuBar" */;
+			buildPhases = (
+				AA6D819E91182F6A34AED8CE /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ImeAutoOffMenuBar;
+			packageProductDependencies = (
+			);
+			productName = ImeAutoOffMenuBar;
+			productReference = 9968EF9FCB3FCD130EF481AE /* ImeAutoOffMenuBar.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2AD8486451C64A17CDEDB898 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					D35F6D83665E1F78851D85C9 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = C909BE655EA73684297F0644 /* Build configuration list for PBXProject "ImeAutoOffMenuBar" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E241B219377BD04863E179D8;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 63D6933D15D92F87721AB437 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D35F6D83665E1F78851D85C9 /* ImeAutoOffMenuBar */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA6D819E91182F6A34AED8CE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				42C2735581FD75E86DCBB673 /* AppDelegate.swift in Sources */,
+				A220D24FABD9B73E7C50937C /* AppSettings.swift in Sources */,
+				A906D0E9BA5C2E483311B8DB /* FocusMonitor.swift in Sources */,
+				0E97906559CCFF98FA07EA3E /* IMEController.swift in Sources */,
+				09E5AF30D784DB5988FDE611 /* LoginItemManager.swift in Sources */,
+				A6CBADF23C289B46EEC83764 /* MenuBarController.swift in Sources */,
+				2F623240A62C50D4529F40FE /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		05DD6121F9F26CFEE1419CEA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ImeAutoOffMenuBar;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		581AF57AFE2FD53AF3F48FE2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ImeAutoOffMenuBar.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ImeAutoOffMenuBar;
+				PRODUCT_NAME = ImeAutoOffMenuBar;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
+		796EE2AFA3C179ECDD4D8B61 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ImeAutoOffMenuBar;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		BD14652255F63C50FE8A2214 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ImeAutoOffMenuBar.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ImeAutoOffMenuBar;
+				PRODUCT_NAME = ImeAutoOffMenuBar;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		12BEB4BB57BA8CEDAEA8A126 /* Build configuration list for PBXNativeTarget "ImeAutoOffMenuBar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BD14652255F63C50FE8A2214 /* Debug */,
+				581AF57AFE2FD53AF3F48FE2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C909BE655EA73684297F0644 /* Build configuration list for PBXProject "ImeAutoOffMenuBar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				796EE2AFA3C179ECDD4D8B61 /* Debug */,
+				05DD6121F9F26CFEE1419CEA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2AD8486451C64A17CDEDB898 /* Project object */;
+}
