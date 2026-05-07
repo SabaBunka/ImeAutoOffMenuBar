@@ -104,7 +104,7 @@ final class IdleInputMonitor {
         pendingWorkItem?.cancel()
         pendingWorkItem = nil
 
-        guard settings.isEnabled, settings.isIdleOffEnabled else { return }
+        guard settings.isIdleOffEnabled else { return }
 
         let delay = TimeInterval(settings.idleOffDelaySeconds)
         guard delay > 0 else { return }

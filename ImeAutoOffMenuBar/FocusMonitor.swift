@@ -1,5 +1,5 @@
 // NSWorkspace.didActivateApplicationNotificationを監視する。
-// 有効時にアクティブアプリが切り替わるとIME切り替え要求を実行する。
+// アプリ切り替え時オフが有効な場合、アクティブアプリ切り替え時にIME切り替え要求を実行する。
 import AppKit
 
 final class FocusMonitor {
@@ -35,7 +35,7 @@ final class FocusMonitor {
     }
 
     private func handleAppActivated(notification: Notification) {
-        guard settings.isEnabled else { return }
+        guard settings.isAppSwitchOffEnabled else { return }
 
         let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
         if settings.isExcluded(bundleIdentifier: app?.bundleIdentifier) {

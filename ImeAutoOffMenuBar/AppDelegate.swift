@@ -1,5 +1,5 @@
 // 起動時にFocusMonitor、IdleInputMonitor、MenuBarControllerを初期化する。
-// 設定に基づき起動直後にIMEを英数へ切り替える。
+// アプリ切り替え時オフ設定に基づき起動直後にIMEを英数へ切り替える。
 import AppKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -22,7 +22,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             loginItemManager: loginItemManager
         )
 
-        if settings.isEnabled {
+        if settings.isAppSwitchOffEnabled {
             imeController.requestSwitchToABC(reason: "起動時")
         }
     }

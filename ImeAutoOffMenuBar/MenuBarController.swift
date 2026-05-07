@@ -1,5 +1,5 @@
 // メニューバーアイコンとメニューを構築する。
-// 「機能: ON/OFF」「最終入力後オフ: N秒」「設定...」「Quit」を表示する。
+// 「アプリ切り替え時オフ: ON/OFF」「最終入力後オフ: N秒」「設定...」「Quit」を表示する。
 import AppKit
 
 final class MenuBarController: NSObject {
@@ -14,7 +14,7 @@ final class MenuBarController: NSObject {
     private let statusItem: NSStatusItem
     private let menu = NSMenu()
 
-    private let toggleItem = NSMenuItem(title: "機能: ON", action: #selector(toggleEnabled), keyEquivalent: "")
+    private let appSwitchOffItem = NSMenuItem(title: "アプリ切り替え時オフ: ON", action: #selector(toggleAppSwitchOff), keyEquivalent: "")
     private let idleOffItem = NSMenuItem(title: "最終入力後オフ: 10秒", action: #selector(toggleIdleOff), keyEquivalent: "")
     private let settingsItem = NSMenuItem(title: "設定...", action: #selector(openSettings), keyEquivalent: ",")
     private let quitItem = NSMenuItem(title: "Quit", action: #selector(quit), keyEquivalent: "q")
@@ -51,12 +51,12 @@ final class MenuBarController: NSObject {
     }
 
     private func setupMenu() {
-        toggleItem.target = self
+        appSwitchOffItem.target = self
         idleOffItem.target = self
         settingsItem.target = self
         quitItem.target = self
 
-        menu.addItem(toggleItem)
+        menu.addItem(appSwitchOffItem)
         menu.addItem(idleOffItem)
         menu.addItem(.separator())
         menu.addItem(settingsItem)
@@ -75,8 +75,8 @@ final class MenuBarController: NSObject {
     }
 
     private func refreshMenuState() {
-        toggleItem.title = settings.isEnabled ? "機能: ON" : "機能: OFF"
-        toggleItem.state = settings.isEnabled ? .on : .off
+        appSwitchOffItem.title = settings.isAppSwitchOffEnabled ? "アプリ切り替え時オフ: ON" : "アプリ切り替え時オフ: OFF"
+        appSwitchOffItem.state = settings.isAppSwitchOffEnabled ? .on : .off
 
         let actualLoginEnabled = loginItemManager.isEnabled
         settings.isLaunchAtLoginEnabled = actualLoginEnabled
@@ -85,8 +85,8 @@ final class MenuBarController: NSObject {
         idleOffItem.state = settings.isIdleOffEnabled ? .on : .off
     }
 
-    @objc private func toggleEnabled() {
-        settings.isEnabled.toggle()
+    @objc private func toggleAppSwitchOff() {
+        settings.isAppSwitchOffEnabled.toggle()
         refreshMenuState()
     }
 

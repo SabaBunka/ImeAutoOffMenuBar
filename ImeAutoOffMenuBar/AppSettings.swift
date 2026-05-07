@@ -1,12 +1,12 @@
 // UserDefaultsで設定を管理する。
-// 機能有効、最終入力後オフ、ログイン起動、除外バンドルIDを保持する。
+// アプリ切り替え時オフ、最終入力後オフ、ログイン起動、除外バンドルIDを保持する。
 import Foundation
 
 final class AppSettings {
     static let didChangeNotification = Notification.Name("AppSettingsDidChangeNotification")
 
     private enum Keys {
-        static let isEnabled = "isEnabled"
+        static let isAppSwitchOffEnabled = "isAppSwitchOffEnabled"
         static let isIdleOffEnabled = "isIdleOffEnabled"
         static let idleOffDelaySeconds = "idleOffDelaySeconds"
         static let isLaunchAtLoginEnabled = "isLaunchAtLoginEnabled"
@@ -20,11 +20,11 @@ final class AppSettings {
         registerDefaults()
     }
 
-    var isEnabled: Bool {
-        get { defaults.bool(forKey: Keys.isEnabled) }
+    var isAppSwitchOffEnabled: Bool {
+        get { defaults.bool(forKey: Keys.isAppSwitchOffEnabled) }
         set {
-            guard newValue != isEnabled else { return }
-            defaults.set(newValue, forKey: Keys.isEnabled)
+            guard newValue != isAppSwitchOffEnabled else { return }
+            defaults.set(newValue, forKey: Keys.isAppSwitchOffEnabled)
             notifyChange()
         }
     }
@@ -76,7 +76,7 @@ final class AppSettings {
 
     private func registerDefaults() {
         defaults.register(defaults: [
-            Keys.isEnabled: true,
+            Keys.isAppSwitchOffEnabled: true,
             Keys.isIdleOffEnabled: false,
             Keys.idleOffDelaySeconds: 10,
             Keys.isLaunchAtLoginEnabled: false,
