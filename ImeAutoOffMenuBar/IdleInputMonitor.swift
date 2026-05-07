@@ -3,12 +3,22 @@
 import AppKit
 
 final class IdleInputMonitor {
+    private struct Configuration {
+        var isEnabled: Bool
+        var delay: TimeInterval
+    }
+
     private let settings: AppSettings
     private let imeController: IMEController
-    private var eventTap: CFMachPort?
-    private var runLoopSource: CFRunLoopSource?
-    private var pendingWorkItem: DispatchWorkItem?
+
+    private let stateLock = NSLock()
+    private let timerQueue = DispatchQueue(label: "ImeAutoOffMenuBar.IdleInputMonitor.timer")
+
+    private var idleTimer: DispatchSourceTimer?
     private var settingsObserver: NSObjectProtocol?
+    private var configuration = Configuration(isEnabled: false, delay: 10)
+    private var lastObservedKeyIdleDuration: TimeInterval = 0
+    private var hasFiredForCurrentIdlePeriod = false
 
     init(settings: AppSettings, imeController: IMEController) {
         self.settings = settings
@@ -16,35 +26,27 @@ final class IdleInputMonitor {
     }
 
     func start() {
-        // 入力監視と設定変更監視を開始し、現在の設定で待機タイマーを組み直す。
-        startEventTap()
+        guard settingsObserver == nil else { return }
+
+        // 設定変更監視を開始し、現在の設定に合わせて入力監視を起動または停止する。
         settingsObserver = NotificationCenter.default.addObserver(
             forName: AppSettings.didChangeNotification,
             object: settings,
             queue: .main
         ) { [weak self] _ in
-            self?.scheduleSwitchAfterIdle()
+            self?.applyCurrentSettings()
         }
+
+        applyCurrentSettings()
     }
 
     func stop() {
-        // 待機中のタイマー、通知監視、イベントタップをすべて解除する。
-        pendingWorkItem?.cancel()
-        pendingWorkItem = nil
+        // 待機中のタイマーと通知監視を解除する。
+        stopIdleTimer()
 
         if let settingsObserver {
             NotificationCenter.default.removeObserver(settingsObserver)
             self.settingsObserver = nil
-        }
-
-        if let runLoopSource {
-            CFRunLoopRemoveSource(CFRunLoopGetMain(), runLoopSource, .commonModes)
-            self.runLoopSource = nil
-        }
-
-        if let eventTap {
-            CGEvent.tapEnable(tap: eventTap, enable: false)
-            self.eventTap = nil
         }
     }
 
@@ -52,71 +54,66 @@ final class IdleInputMonitor {
         stop()
     }
 
-    private func startEventTap() {
-        guard eventTap == nil else { return }
+    private func applyCurrentSettings() {
+        let nextConfiguration = Configuration(
+            isEnabled: settings.isIdleOffEnabled,
+            delay: TimeInterval(max(1, settings.idleOffDelaySeconds))
+        )
 
-        // アクセシビリティ権限が未許可の場合は、ここで許可ダイアログを要求する。
-        if !CGPreflightListenEventAccess() {
-            _ = CGRequestListenEventAccess()
-        }
+        stateLock.lock()
+        configuration = nextConfiguration
+        lastObservedKeyIdleDuration = Self.currentKeyIdleDuration()
+        hasFiredForCurrentIdlePeriod = false
+        stateLock.unlock()
 
-        // IMEオフの起点にしたいキー入力だけを監視対象にする。
-        let mask = [
-            CGEventType.keyDown
-        ].reduce(CGEventMask(0)) { result, type in
-            result | (1 << CGEventMask(type.rawValue))
-        }
-
-        // Cのコールバックからこのインスタンスへ戻れるように、selfをrefconへ詰める。
-        let refcon = UnsafeMutableRawPointer(Unmanaged.passUnretained(self).toOpaque())
-        guard let tap = CGEvent.tapCreate(
-            tap: .cgSessionEventTap,
-            place: .tailAppendEventTap,
-            options: .listenOnly,
-            eventsOfInterest: mask,
-            callback: { _, _, event, refcon in
-                guard let refcon else { return Unmanaged.passUnretained(event) }
-                let monitor = Unmanaged<IdleInputMonitor>.fromOpaque(refcon).takeUnretainedValue()
-                monitor.handleInputEvent()
-                return Unmanaged.passUnretained(event)
-            },
-            userInfo: refcon
-        ) else {
-            return
-        }
-
-        eventTap = tap
-        runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)
-
-        if let runLoopSource {
-            // メインRunLoopへ登録してイベントタップを有効化する。
-            CFRunLoopAddSource(CFRunLoopGetMain(), runLoopSource, .commonModes)
-            CGEvent.tapEnable(tap: tap, enable: true)
+        if nextConfiguration.isEnabled {
+            startIdleTimer()
+        } else {
+            stopIdleTimer()
         }
     }
 
-    private func handleInputEvent() {
-        // CGEventTapのコールバックはメインスレッドとは限らないため、タイマー更新はメインへ戻す。
-        DispatchQueue.main.async { [weak self] in
-            self?.scheduleSwitchAfterIdle()
+    private func startIdleTimer() {
+        guard idleTimer == nil else { return }
+
+        let timer = DispatchSource.makeTimerSource(queue: timerQueue)
+        timer.schedule(deadline: .now() + .milliseconds(250), repeating: .milliseconds(250), leeway: .milliseconds(100))
+        timer.setEventHandler { [weak self] in
+            self?.checkIdleDeadline()
+        }
+
+        idleTimer = timer
+        timer.resume()
+    }
+
+    private func stopIdleTimer() {
+        idleTimer?.setEventHandler {}
+        idleTimer?.cancel()
+        idleTimer = nil
+    }
+
+    private func checkIdleDeadline() {
+        let keyIdleDuration = Self.currentKeyIdleDuration()
+        let shouldSwitch: Bool
+
+        stateLock.lock()
+        if keyIdleDuration < lastObservedKeyIdleDuration {
+            hasFiredForCurrentIdlePeriod = false
+        }
+        lastObservedKeyIdleDuration = keyIdleDuration
+
+        shouldSwitch = configuration.isEnabled && !hasFiredForCurrentIdlePeriod && keyIdleDuration >= configuration.delay
+        if shouldSwitch {
+            hasFiredForCurrentIdlePeriod = true
+        }
+        stateLock.unlock()
+
+        if shouldSwitch {
+            imeController.requestSwitchToABC(reason: "最終入力後オフ")
         }
     }
 
-    private func scheduleSwitchAfterIdle() {
-        // 新しい入力や設定変更が来たら、前回予約したIME切り替えは無効化する。
-        pendingWorkItem?.cancel()
-        pendingWorkItem = nil
-
-        guard settings.isIdleOffEnabled else { return }
-
-        let delay = TimeInterval(settings.idleOffDelaySeconds)
-        guard delay > 0 else { return }
-
-        // 設定秒数だけ入力がなければABCへ切り替える。
-        let work = DispatchWorkItem { [weak self] in
-            self?.imeController.requestSwitchToABC(reason: "最終入力後オフ")
-        }
-        pendingWorkItem = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
+    private static func currentKeyIdleDuration() -> TimeInterval {
+        CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: .keyDown)
     }
 }
