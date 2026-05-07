@@ -3,12 +3,18 @@ import AppKit
 final class MenuBarController: NSObject {
     private let settings: AppSettings
     private let loginItemManager: LoginItemManager
+    private lazy var settingsWindowController = SettingsWindowController(
+        settings: settings,
+        loginItemManager: loginItemManager
+    )
+    private var settingsObserver: NSObjectProtocol?
 
     private let statusItem: NSStatusItem
     private let menu = NSMenu()
 
     private let toggleItem = NSMenuItem(title: "機能: ON", action: #selector(toggleEnabled), keyEquivalent: "")
-    private let loginItemToggle = NSMenuItem(title: "ログイン時に起動: OFF", action: #selector(toggleLaunchAtLogin), keyEquivalent: "")
+    private let idleOffItem = NSMenuItem(title: "最終入力後オフ: 10秒", action: #selector(toggleIdleOff), keyEquivalent: "")
+    private let settingsItem = NSMenuItem(title: "設定...", action: #selector(openSettings), keyEquivalent: ",")
     private let quitItem = NSMenuItem(title: "Quit", action: #selector(quit), keyEquivalent: "q")
 
     init(settings: AppSettings, loginItemManager: LoginItemManager) {
@@ -18,7 +24,14 @@ final class MenuBarController: NSObject {
         super.init()
         setupStatusItem()
         setupMenu()
+        observeSettings()
         refreshMenuState()
+    }
+
+    deinit {
+        if let settingsObserver {
+            NotificationCenter.default.removeObserver(settingsObserver)
+        }
     }
 
     private func setupStatusItem() {
@@ -37,13 +50,26 @@ final class MenuBarController: NSObject {
 
     private func setupMenu() {
         toggleItem.target = self
-        loginItemToggle.target = self
+        idleOffItem.target = self
+        settingsItem.target = self
         quitItem.target = self
 
         menu.addItem(toggleItem)
-        menu.addItem(loginItemToggle)
+        menu.addItem(idleOffItem)
+        menu.addItem(.separator())
+        menu.addItem(settingsItem)
         menu.addItem(.separator())
         menu.addItem(quitItem)
+    }
+
+    private func observeSettings() {
+        settingsObserver = NotificationCenter.default.addObserver(
+            forName: AppSettings.didChangeNotification,
+            object: settings,
+            queue: .main
+        ) { [weak self] _ in
+            self?.refreshMenuState()
+        }
     }
 
     private func refreshMenuState() {
@@ -52,8 +78,9 @@ final class MenuBarController: NSObject {
 
         let actualLoginEnabled = loginItemManager.isEnabled
         settings.isLaunchAtLoginEnabled = actualLoginEnabled
-        loginItemToggle.title = actualLoginEnabled ? "ログイン時に起動: ON" : "ログイン時に起動: OFF"
-        loginItemToggle.state = actualLoginEnabled ? .on : .off
+
+        idleOffItem.title = "最終入力後オフ: \(settings.idleOffDelaySeconds)秒"
+        idleOffItem.state = settings.isIdleOffEnabled ? .on : .off
     }
 
     @objc private func toggleEnabled() {
@@ -61,15 +88,13 @@ final class MenuBarController: NSObject {
         refreshMenuState()
     }
 
-    @objc private func toggleLaunchAtLogin() {
-        let desired = !loginItemManager.isEnabled
-        do {
-            try loginItemManager.setEnabled(desired)
-            settings.isLaunchAtLoginEnabled = desired
-        } catch {
-            // 失敗時は状態再取得のみ行う
-        }
+    @objc private func toggleIdleOff() {
+        settings.isIdleOffEnabled.toggle()
         refreshMenuState()
+    }
+
+    @objc private func openSettings() {
+        settingsWindowController.showWindow(nil)
     }
 
     @objc private func quit() {

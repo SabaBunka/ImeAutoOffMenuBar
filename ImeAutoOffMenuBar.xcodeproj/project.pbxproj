@@ -9,21 +9,27 @@
 /* Begin PBXBuildFile section */
 		09E5AF30D784DB5988FDE611 /* LoginItemManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7260913F4D86DF6EC904485E /* LoginItemManager.swift */; };
 		0E97906559CCFF98FA07EA3E /* IMEController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73E799EA904764F1003E7A79 /* IMEController.swift */; };
+		23197B30C52F616982E62D09 /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B41FA13DE2C056CF449F6883 /* SettingsWindowController.swift */; };
 		2F623240A62C50D4529F40FE /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B5F1386E842B2EBC6D00D /* main.swift */; };
 		42C2735581FD75E86DCBB673 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E8F44ABB706E195ED08C802 /* AppDelegate.swift */; };
 		A220D24FABD9B73E7C50937C /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E0CB90F7DB339CBB3F2030 /* AppSettings.swift */; };
+		A5DC4C8952849AA8D0276435 /* IdleInputMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B282D1159A6D855D6FB16FD /* IdleInputMonitor.swift */; };
 		A6CBADF23C289B46EEC83764 /* MenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB06A78DC1C8CF0E439B7AF5 /* MenuBarController.swift */; };
 		A906D0E9BA5C2E483311B8DB /* FocusMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CCD6583935D43C95960149D /* FocusMonitor.swift */; };
+		AE51EB1E43A24A3BE58317DF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 02EF85A6D4911C120A2C98B4 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		02EF85A6D4911C120A2C98B4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1E8F44ABB706E195ED08C802 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		2CCD6583935D43C95960149D /* FocusMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusMonitor.swift; sourceTree = "<group>"; };
 		7260913F4D86DF6EC904485E /* LoginItemManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItemManager.swift; sourceTree = "<group>"; };
 		73E799EA904764F1003E7A79 /* IMEController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IMEController.swift; sourceTree = "<group>"; };
 		96E0CB90F7DB339CBB3F2030 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		9968EF9FCB3FCD130EF481AE /* ImeAutoOffMenuBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ImeAutoOffMenuBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9B282D1159A6D855D6FB16FD /* IdleInputMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdleInputMonitor.swift; sourceTree = "<group>"; };
 		AB06A78DC1C8CF0E439B7AF5 /* MenuBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarController.swift; sourceTree = "<group>"; };
+		B41FA13DE2C056CF449F6883 /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
 		BC5B5F1386E842B2EBC6D00D /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -33,11 +39,14 @@
 			children = (
 				1E8F44ABB706E195ED08C802 /* AppDelegate.swift */,
 				96E0CB90F7DB339CBB3F2030 /* AppSettings.swift */,
+				02EF85A6D4911C120A2C98B4 /* Assets.xcassets */,
 				2CCD6583935D43C95960149D /* FocusMonitor.swift */,
+				9B282D1159A6D855D6FB16FD /* IdleInputMonitor.swift */,
 				73E799EA904764F1003E7A79 /* IMEController.swift */,
 				7260913F4D86DF6EC904485E /* LoginItemManager.swift */,
 				BC5B5F1386E842B2EBC6D00D /* main.swift */,
 				AB06A78DC1C8CF0E439B7AF5 /* MenuBarController.swift */,
+				B41FA13DE2C056CF449F6883 /* SettingsWindowController.swift */,
 			);
 			path = ImeAutoOffMenuBar;
 			sourceTree = "<group>";
@@ -66,6 +75,7 @@
 			buildConfigurationList = 12BEB4BB57BA8CEDAEA8A126 /* Build configuration list for PBXNativeTarget "ImeAutoOffMenuBar" */;
 			buildPhases = (
 				AA6D819E91182F6A34AED8CE /* Sources */,
+				849C90A7DE6C0E0103CC4D3F /* Resources */,
 			);
 			buildRules = (
 			);
@@ -112,6 +122,17 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		849C90A7DE6C0E0103CC4D3F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AE51EB1E43A24A3BE58317DF /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		AA6D819E91182F6A34AED8CE /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -121,8 +142,10 @@
 				A220D24FABD9B73E7C50937C /* AppSettings.swift in Sources */,
 				A906D0E9BA5C2E483311B8DB /* FocusMonitor.swift in Sources */,
 				0E97906559CCFF98FA07EA3E /* IMEController.swift in Sources */,
+				A5DC4C8952849AA8D0276435 /* IdleInputMonitor.swift in Sources */,
 				09E5AF30D784DB5988FDE611 /* LoginItemManager.swift in Sources */,
 				A6CBADF23C289B46EEC83764 /* MenuBarController.swift in Sources */,
+				23197B30C52F616982E62D09 /* SettingsWindowController.swift in Sources */,
 				2F623240A62C50D4529F40FE /* main.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

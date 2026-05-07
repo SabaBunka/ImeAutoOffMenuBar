@@ -1,8 +1,12 @@
 import Foundation
 
 final class AppSettings {
+    static let didChangeNotification = Notification.Name("AppSettingsDidChangeNotification")
+
     private enum Keys {
         static let isEnabled = "isEnabled"
+        static let isIdleOffEnabled = "isIdleOffEnabled"
+        static let idleOffDelaySeconds = "idleOffDelaySeconds"
         static let isLaunchAtLoginEnabled = "isLaunchAtLoginEnabled"
         static let excludedBundleIdentifiers = "excludedBundleIdentifiers"
     }
@@ -16,12 +20,39 @@ final class AppSettings {
 
     var isEnabled: Bool {
         get { defaults.bool(forKey: Keys.isEnabled) }
-        set { defaults.set(newValue, forKey: Keys.isEnabled) }
+        set {
+            guard newValue != isEnabled else { return }
+            defaults.set(newValue, forKey: Keys.isEnabled)
+            notifyChange()
+        }
+    }
+
+    var isIdleOffEnabled: Bool {
+        get { defaults.bool(forKey: Keys.isIdleOffEnabled) }
+        set {
+            guard newValue != isIdleOffEnabled else { return }
+            defaults.set(newValue, forKey: Keys.isIdleOffEnabled)
+            notifyChange()
+        }
+    }
+
+    var idleOffDelaySeconds: Int {
+        get { defaults.integer(forKey: Keys.idleOffDelaySeconds) }
+        set {
+            let normalizedValue = max(1, newValue)
+            guard normalizedValue != idleOffDelaySeconds else { return }
+            defaults.set(normalizedValue, forKey: Keys.idleOffDelaySeconds)
+            notifyChange()
+        }
     }
 
     var isLaunchAtLoginEnabled: Bool {
         get { defaults.bool(forKey: Keys.isLaunchAtLoginEnabled) }
-        set { defaults.set(newValue, forKey: Keys.isLaunchAtLoginEnabled) }
+        set {
+            guard newValue != isLaunchAtLoginEnabled else { return }
+            defaults.set(newValue, forKey: Keys.isLaunchAtLoginEnabled)
+            notifyChange()
+        }
     }
 
     var excludedBundleIdentifiers: Set<String> {
@@ -30,7 +61,9 @@ final class AppSettings {
             return Set(array)
         }
         set {
+            guard newValue != excludedBundleIdentifiers else { return }
             defaults.set(Array(newValue).sorted(), forKey: Keys.excludedBundleIdentifiers)
+            notifyChange()
         }
     }
 
@@ -42,8 +75,14 @@ final class AppSettings {
     private func registerDefaults() {
         defaults.register(defaults: [
             Keys.isEnabled: true,
+            Keys.isIdleOffEnabled: false,
+            Keys.idleOffDelaySeconds: 10,
             Keys.isLaunchAtLoginEnabled: false,
             Keys.excludedBundleIdentifiers: []
         ])
+    }
+
+    private func notifyChange() {
+        NotificationCenter.default.post(name: Self.didChangeNotification, object: self)
     }
 }
