@@ -1,3 +1,5 @@
+// NSWorkspace.didActivateApplicationNotificationを監視する。
+// 有効時にアクティブアプリが切り替わるとIME切り替え要求を実行する。
 import AppKit
 
 final class FocusMonitor {

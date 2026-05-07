@@ -1,3 +1,5 @@
+// メニューバーアイコンとメニューを構築する。
+// 「機能: ON/OFF」「最終入力後オフ: N秒」「設定...」「Quit」を表示する。
 import AppKit
 
 final class MenuBarController: NSObject {

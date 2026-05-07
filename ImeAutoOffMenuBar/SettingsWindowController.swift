@@ -1,3 +1,5 @@
+// 最終入力後オフの秒数入力とログイン時起動チェックボックスを表示する。
+// 変更を即時反映する。
 import AppKit
 
 final class SettingsWindowController: NSWindowController, NSTextFieldDelegate {

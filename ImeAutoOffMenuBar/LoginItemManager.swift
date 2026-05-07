@@ -1,3 +1,4 @@
+// ServiceManagementを使ってログイン時起動を制御する。
 import Foundation
 import ServiceManagement
 

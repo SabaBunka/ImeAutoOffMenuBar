@@ -1,3 +1,5 @@
+// UserDefaultsで設定を管理する。
+// 機能有効、最終入力後オフ、ログイン起動、除外バンドルIDを保持する。
 import Foundation
 
 final class AppSettings {

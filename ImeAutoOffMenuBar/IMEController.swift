@@ -1,3 +1,5 @@
+// TISSelectInputSourceを使ってABC、US、ASCII対応入力ソースの順に切り替える。
+// デバウンスで連続イベントを抑制する。
 import Foundation
 import Carbon
 

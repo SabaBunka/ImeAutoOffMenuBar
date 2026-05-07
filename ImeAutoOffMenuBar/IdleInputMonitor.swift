@@ -1,3 +1,5 @@
+// キー入力やマウス操作を監視する。
+// 有効時に最終入力から設定秒数が経過するとIME切り替え要求を実行する。
 import AppKit
 
 final class IdleInputMonitor {
