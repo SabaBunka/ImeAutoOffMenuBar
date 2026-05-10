@@ -45,7 +45,7 @@ final class MenuBarController: NSObject {
                 button.image = NSImage(systemSymbolName: "character.cursor.ibeam", accessibilityDescription: "IME Auto Off")
             }
             button.imagePosition = .imageOnly
-            button.toolTip = "フォーカス切替時にIMEを英数へ"
+            button.toolTip = "自動IMEオフ"
         }
         statusItem.menu = menu
     }
