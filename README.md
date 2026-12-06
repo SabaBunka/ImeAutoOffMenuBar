@@ -14,6 +14,41 @@ macOS向けのメニューバーアプリです。アクティブなアプリが
 
 - macOS 13.0 以上
 
+## ビルド方法
+
+### Xcode でビルドする場合
+
+1. `ImeAutoOffMenuBar.xcodeproj` を Xcode で開きます。
+   ```bash
+   open ImeAutoOffMenuBar.xcodeproj
+   ```
+2. スキーム `ImeAutoOffMenuBar` を選択してビルド・実行します（`Cmd + B` / `Cmd + R`）。
+   - ※ `DEVELOPMENT_TEAM` が未設定（空）のため、環境によっては Signing & Capabilities で Team を設定してください。
+
+### コマンドライン（`xcodebuild`）でビルドする場合
+
+プロジェクト直下で以下を実行します。
+
+```bash
+xcodebuild -project ImeAutoOffMenuBar.xcodeproj -scheme ImeAutoOffMenuBar -configuration Release build
+```
+
+署名設定（Development Team）なしでローカルビルドする場合は、`CODE_SIGN_IDENTITY="-"` と `CODE_SIGNING_ALLOWED=NO` を指定します（`-derivedDataPath` で出力先を指定できます）。
+
+```bash
+xcodebuild -project ImeAutoOffMenuBar.xcodeproj -scheme ImeAutoOffMenuBar -configuration Release -derivedDataPath ./build CODE_SIGN_IDENTITY="-" CODE_SIGNING_ALLOWED=NO build
+```
+
+ビルドが成功すると `./build/Build/Products/Release/ImeAutoOffMenuBar.app` が生成されます。Debug ビルドを行う場合は `-configuration Debug` を指定してください。
+
+### XcodeGen でプロジェクトを再生成する場合
+
+`project.yml` を変更した場合などは、以下で `ImeAutoOffMenuBar.xcodeproj` を再生成できます。
+
+```bash
+xcodegen generate
+```
+
 ## 設定
 
 - `UserDefaults` を使って以下の値を保存
